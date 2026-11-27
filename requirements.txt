@@ -1,0 +1,5 @@
+Flask>=3.1,<4.0
+chromadb>=1.5,<2.0
+ollama
+pypdf
+python-dotenv

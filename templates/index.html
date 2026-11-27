@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat with PDF | AI Assistant</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+            <h2>DocuMind <span>AI</span></h2>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fa-solid fa-plus"></i>
+            New Chat
+        </button>
+
+        <div class="sidebar-section">
+            <h3>YOUR DOCUMENTS</h3>
+
+            <div class="document-list" id="documentList">
+                <p class="empty-documents">
+                    No documents uploaded yet.
+                </p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Your documents stay on your local system.</span>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div class="header-title">
+                <h2>AI Document Assistant</h2>
+                <p>Ask questions and get answers from your documents.</p>
+            </div>
+
+            <div class="model-selector">
+                <label for="modelSelect">
+                    <i class="fa-solid fa-robot"></i>
+                    Model
+                </label>
+
+                <select id="modelSelect">
+                    <option value="">Loading models...</option>
+                </select>
+            </div>
+
+        </header>
+
+
+        <!-- Chat Area -->
+        <section class="chat-section">
+
+            <div class="chat-messages" id="chatMessages">
+
+                <div class="welcome-screen" id="welcomeScreen">
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-file-circle-question"></i>
+                    </div>
+
+                    <h1>Chat with your documents</h1>
+
+                    <p>
+                        Upload a document and ask anything about its content.
+                        Your AI assistant will find relevant information and answer your questions.
+                    </p>
+
+                    <div class="suggestion-cards">
+
+                        <div class="suggestion-card">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <h4>Summarize</h4>
+                            <p>Get a summary of your document.</p>
+                        </div>
+
+                        <div class="suggestion-card">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <h4>Find Information</h4>
+                            <p>Find specific information quickly.</p>
+                        </div>
+
+                        <div class="suggestion-card">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <h4>Understand</h4>
+                            <p>Understand complex topics easily.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Input Area -->
+            <div class="input-container">
+
+                <!-- Upload Status -->
+                <div class="upload-status" id="uploadStatus"></div>
+
+                <form id="chatForm" class="chat-form">
+
+                    <input type="text"
+                           id="questionInput"
+                           placeholder="Ask a question about your documents..."
+                           autocomplete="off"
+                           required>
+
+                    <button type="submit" id="sendBtn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+                <div class="input-bottom">
+
+                    <label for="fileInput" class="upload-btn">
+                        <i class="fa-solid fa-paperclip"></i>
+                        Upload Document
+                    </label>
+
+                    <input type="file"
+                           id="fileInput"
+                           accept=".pdf,.txt,.md"
+                           hidden>
+
+                    <span class="file-info">
+                        PDF, TXT, MD · Maximum 25 MB
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="footer-text">
+                AI-generated answers may contain errors. Verify important information.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
